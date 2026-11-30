@@ -37,6 +37,9 @@ dependencies {
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     	implementation ("com.github.Vatuu:discord-rpc:${project.discord_rpc_version}")
+    	// Bundle discord-rpc inside the mod jar. Without this it is only on the
+    	// IntelliJ/runClient classpath and a real install crashes with NoClassDefFoundError.
+    	include ("com.github.Vatuu:discord-rpc:${project.discord_rpc_version}")
 
 }
 
